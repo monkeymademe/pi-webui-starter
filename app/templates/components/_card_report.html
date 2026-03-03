@@ -1,0 +1,28 @@
+<article class="card h-100">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h2 class="card-title h5 mb-0">{{ dashboard.detailed_report.title }}</h2>
+    <span class="badge text-bg-secondary">{{ dashboard.detailed_report.period }}</span>
+  </div>
+  <div class="card-body">
+    <h6 class="card-subtitle mb-3 text-body-secondary">{{ dashboard.detailed_report.subtitle }}</h6>
+    <div class="table-responsive">
+      <table class="table table-sm mb-0">
+        <thead>
+          <tr>
+            {% for day in dashboard.detailed_report.days %}
+              <th>{{ day }}</th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            {% for value in dashboard.detailed_report.kwh %}
+              <td>{{ value }} kWh</td>
+            {% endfor %}
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="card-footer text-body-secondary small">Weekly demo report</div>
+</article>

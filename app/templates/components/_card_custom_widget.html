@@ -1,0 +1,21 @@
+<article class="card h-100">
+  <div class="card-header">
+    <h2 class="card-title h5 mb-0">{{ dashboard.custom_widget.title }}</h2>
+  </div>
+  <div class="card-body d-grid gap-3">
+    <h6 class="card-subtitle text-body-secondary mb-0">{{ dashboard.custom_widget.subtitle }}</h6>
+    <p class="card-text mb-0">{{ dashboard.custom_widget.body }}</p>
+    <ul class="mb-0">
+      {% for item in dashboard.custom_widget.checklist %}
+        <li>{{ item }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="card-footer d-flex flex-wrap justify-content-between gap-2">
+    <button class="btn btn-outline-secondary btn-sm" type="button">Options</button>
+    <div class="d-flex flex-wrap gap-2">
+      <button class="btn btn-primary btn-sm" type="button">{{ dashboard.custom_widget.action_primary }}</button>
+      <button class="btn btn-outline-secondary btn-sm" type="button">{{ dashboard.custom_widget.action_secondary }}</button>
+    </div>
+  </div>
+</article>

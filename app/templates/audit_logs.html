@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Audit Logs - {{ project_config.title }}{% endblock %}
+
+{% block body %}
+  <main class="container-fluid py-4">
+    <section class="container-xxl d-grid gap-3">
+      {% include "components/_header.html" %}
+      {% set config_section = "audit" %}
+      {% include "components/_config_subnav.html" %}
+
+      <article class="card">
+        <div class="card-body">
+          <h1 class="h4">Audit logs</h1>
+          <p class="text-body-secondary">Recent admin and account events (latest 200).</p>
+          <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0">
+              <thead>
+                <tr>
+                  <th scope="col">When</th>
+                  <th scope="col">Action</th>
+                  <th scope="col">Actor ID</th>
+                  <th scope="col">Target</th>
+                  <th scope="col">Details</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for log in logs %}
+                  <tr>
+                    <td class="text-nowrap">{{ log.created_at }}</td>
+                    <td><code>{{ log.action }}</code></td>
+                    <td>{{ log.actor_user_id or "-" }}</td>
+                    <td>{{ (log.target_type or "-") ~ ":" ~ (log.target_id or "-") }}</td>
+                    <td>{{ log.details or "-" }}</td>
+                  </tr>
+                {% else %}
+                  <tr>
+                    <td colspan="5" class="text-center text-body-secondary py-4">No events yet.</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+{% endblock %}

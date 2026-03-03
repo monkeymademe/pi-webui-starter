@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}{{ project_config.title }}{% endblock %}
+
+{% block body %}
+  <main class="container py-5">
+    <section class="card mx-auto" style="max-width: 40rem;">
+      <div class="card-body">
+        <h1 class="h3">{{ project_config.title }}</h1>
+        <p class="text-body-secondary">{{ project_config.description }}</p>
+        <p class="text-body-secondary">Owner: {{ project_config.owner }}</p>
+      </div>
+      <div class="card-footer">
+        <div class="d-flex gap-2">
+          <a class="btn btn-primary" href="{{ url_for('auth.login') }}">Sign in</a>
+          {% if project_config.allow_registration %}
+            <a class="btn btn-outline-secondary" href="{{ url_for('auth.register') }}">Register</a>
+          {% else %}
+            <button class="btn btn-outline-secondary" type="button" disabled>Registration disabled</button>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+  </main>
+{% endblock %}

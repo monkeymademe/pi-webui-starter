@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}User Management - {{ project_config.title }}{% endblock %}
+
+{% block body %}
+  <main class="container-fluid py-4">
+    <section class="container-xxl d-grid gap-3">
+      {% include "components/_header.html" %}
+      {% set config_section = "users" %}
+      {% include "components/_config_subnav.html" %}
+
+      <section class="row g-3" aria-label="User management">
+        <article class="col-12 col-lg-4">
+          <div class="card h-100">
+            <div class="card-body">
+              <h1 class="h4">Create user</h1>
+              <p class="text-body-secondary">New users are required to change password at first sign-in.</p>
+
+              <form id="create-user-form" method="post" class="vstack gap-3">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                <input type="hidden" name="action" value="create" />
+
+                <div>
+                  <label class="form-label" for="username">Username</label>
+                  <input class="form-control" id="username" name="username" type="text" required />
+                </div>
+
+                <div>
+                  <label class="form-label" for="password">Temporary password</label>
+                  <input class="form-control" id="password" name="password" type="password" required />
+                </div>
+
+                <div>
+                  <label class="form-label" for="email">Email</label>
+                  <input class="form-control" id="email" name="email" type="email" placeholder="user@example.com" />
+                </div>
+
+                <div>
+                  <label class="form-label" for="role">Role</label>
+                  <select class="form-select" id="role" name="role" required>
+                    <option value="user">user</option>
+                    <option value="admin">admin</option>
+                  </select>
+                </div>
+
+              </form>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-primary" type="submit" form="create-user-form">Add user</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="col-12 col-lg-8">
+          <div class="card h-100">
+            <div class="card-body">
+              <h2 class="h5">Existing users</h2>
+              <p class="text-body-secondary">Manage role permissions and user access.</p>
+
+              <div class="table-responsive">
+                <table class="table table-sm align-middle">
+              <thead>
+                <tr>
+                  <th>Username</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Password reset required</th>
+                  <th>Lock status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for user in users %}
+                  <tr>
+                    <td>{{ user.username }}</td>
+                    <td>{{ user.email or "-" }}</td>
+                    <td>
+                      <form method="post" class="users-inline-form">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                        <input type="hidden" name="action" value="set_role" />
+                        <input type="hidden" name="user_id" value="{{ user.id }}" />
+                        <select class="form-select form-select-sm" name="role" onchange="this.form.submit()">
+                          <option value="user" {% if user.role == 'user' %}selected{% endif %}>user</option>
+                          <option value="admin" {% if user.role == 'admin' %}selected{% endif %}>admin</option>
+                        </select>
+                      </form>
+                    </td>
+                    <td>{% if user.must_change_password %}Yes{% else %}No{% endif %}</td>
+                    <td>
+                      {% if user.locked_until %}
+                        <span class="text-danger small">Locked until {{ user.locked_until }}</span>
+                      {% else %}
+                        <span class="text-body-secondary small">Not locked</span>
+                      {% endif %}
+                    </td>
+                    <td>
+                      {% if user.id != current_user.id %}
+                        <form method="post" class="users-inline-form">
+                          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                          <input type="hidden" name="action" value="delete" />
+                          <input type="hidden" name="user_id" value="{{ user.id }}" />
+                          <button class="btn btn-outline-danger btn-sm" type="submit">Delete</button>
+                        </form>
+                      {% else %}
+                        <span class="text-body-secondary small">Current user</span>
+                      {% endif %}
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </section>
+  </main>
+{% endblock %}

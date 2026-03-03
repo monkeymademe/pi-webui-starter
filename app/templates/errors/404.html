@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Not Found - {{ project_config.title }}{% endblock %}
+
+{% block body %}
+  <main class="container py-5">
+    <section class="card mx-auto text-center" style="max-width: 32rem;">
+      <div class="card-body">
+        <h1 class="h3 mb-2">404</h1>
+        <p class="text-body-secondary mb-0">The page you requested could not be found.</p>
+      </div>
+      <div class="card-footer">
+        <a class="btn btn-primary" href="{{ url_for('main.dashboard' if current_user.is_authenticated else 'main.landing') }}">Go back</a>
+      </div>
+    </section>
+  </main>
+{% endblock %}

@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - {{ project_config.title }}{% endblock %}
+
+{% block body %}
+  <main class="container-fluid py-4">
+    <section class="container-xxl d-grid gap-3">
+      {% include "components/_header.html" %}
+
+      <section class="row g-3" aria-label="Profile">
+        <article class="col-12 col-lg-4">
+          <div class="card h-100">
+            <div class="card-header">
+              <h2 class="card-title h5 mb-0">Avatar</h2>
+            </div>
+            <div class="card-body">
+              <p class="card-subtitle text-body-secondary mb-3">Upload a profile image.</p>
+
+              <div class="mb-3 d-flex justify-content-center">
+                {% set avatar_url = avatar_url_for(current_user) %}
+                {% if avatar_url %}
+                  <img
+                    src="{{ avatar_url }}"
+                    alt="Current avatar"
+                    class="rounded-circle border"
+                    width="96"
+                    height="96"
+                    onerror="this.classList.add('d-none'); this.nextElementSibling.classList.remove('d-none');"
+                  />
+                  <span class="d-none d-inline-flex align-items-center justify-content-center rounded-circle border bg-body-tertiary" style="width:96px; height:96px;">
+                    <i class="bi bi-person fs-1"></i>
+                  </span>
+                {% else %}
+                  <span class="d-inline-flex align-items-center justify-content-center rounded-circle border bg-body-tertiary" style="width:96px; height:96px;">
+                    <i class="bi bi-person fs-1"></i>
+                  </span>
+                {% endif %}
+              </div>
+              <p class="small text-body-secondary text-center mb-3">
+                {% if current_user.avatar_filename %}
+                  Source: uploaded avatar image.
+                {% elif current_user.email %}
+                  Source: Gravatar (from your email), otherwise default avatar icon.
+                {% else %}
+                  Source: default avatar icon.
+                {% endif %}
+              </p>
+
+              <form id="avatar-form" method="post" enctype="multipart/form-data" class="vstack gap-3">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                <input type="hidden" name="action" value="upload_avatar" />
+                <div>
+                  <label class="form-label" for="avatar">Avatar image</label>
+                  <input class="form-control" id="avatar" name="avatar" type="file" accept=".png,.jpg,.jpeg,.gif,.webp" />
+                </div>
+              </form>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-primary" type="submit" form="avatar-form">Upload avatar</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="col-12 col-lg-8">
+          <div class="card h-100">
+            <div class="card-header">
+              <h2 class="card-title h5 mb-0">Profile information</h2>
+            </div>
+            <div class="card-body d-flex flex-column">
+              <p class="card-subtitle text-body-secondary mb-3">Edit your details (username is fixed).</p>
+
+              <form id="profile-info-form" method="post" class="vstack gap-3 mt-auto">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                <input type="hidden" name="action" value="update_info" />
+
+                <div>
+                  <label class="form-label" for="username">Username</label>
+                  <input class="form-control" id="username" value="{{ current_user.username }}" disabled />
+                </div>
+
+                <div>
+                  <label class="form-label" for="full_name">Full name</label>
+                  <input class="form-control" id="full_name" name="full_name" value="{{ current_user.full_name or '' }}" />
+                </div>
+
+                <div>
+                  <label class="form-label" for="email">Email</label>
+                  <input class="form-control" id="email" name="email" type="email" value="{{ current_user.email or '' }}" required />
+                </div>
+
+              </form>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-primary" type="submit" form="profile-info-form">Save profile</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="col-12">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title h5 mb-0">Change password</h2>
+            </div>
+            <div class="card-body">
+              <p class="card-subtitle text-body-secondary mb-3">Use a strong password with at least 6 characters.</p>
+
+              <form id="profile-password-form" method="post" class="row g-3">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                <input type="hidden" name="action" value="change_password" />
+
+                <div class="col-12 col-md-4">
+                  <label class="form-label" for="current_password">Current password</label>
+                  <input class="form-control" id="current_password" name="current_password" type="password" autocomplete="current-password" required />
+                </div>
+
+                <div class="col-12 col-md-4">
+                  <label class="form-label" for="new_password">New password</label>
+                  <input class="form-control" id="new_password" name="new_password" type="password" autocomplete="new-password" required />
+                </div>
+
+                <div class="col-12 col-md-4">
+                  <label class="form-label" for="confirm_password">Confirm password</label>
+                  <input class="form-control" id="confirm_password" name="confirm_password" type="password" autocomplete="new-password" required />
+                </div>
+
+              </form>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-primary" type="submit" form="profile-password-form">Update password</button>
+            </div>
+          </div>
+        </article>
+      </section>
+    </section>
+  </main>
+{% endblock %}

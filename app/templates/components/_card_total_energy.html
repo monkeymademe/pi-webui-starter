@@ -1,0 +1,40 @@
+<article class="card h-100">
+  <div class="card-header">
+    <ul class="nav nav-tabs card-header-tabs">
+      <li class="nav-item">
+        <a class="nav-link active" aria-current="true" href="#">Monthly</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">Quarterly</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link disabled" aria-disabled="true">Annual</a>
+      </li>
+    </ul>
+  </div>
+  <div class="card-body">
+    <h2 class="card-title h5">Total energy consumption</h2>
+    <h6 class="card-subtitle mb-3 text-body-secondary">Current monthly ranges by module</h6>
+    <div class="table-responsive">
+      <table class="table table-sm align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Module</th>
+            <th>Range</th>
+            <th>Unit</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for group in dashboard.energy_groups %}
+            <tr>
+              <td>{{ group.label }}</td>
+              <td>{{ group.value_range }}</td>
+              <td class="text-body-secondary">{{ group.unit_caption }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="card-footer text-body-secondary small">Demo data</div>
+</article>

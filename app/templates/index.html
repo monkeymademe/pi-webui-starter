@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - {{ project_config.title }}{% endblock %}
+
+{% block body %}
+  <main class="container-fluid py-4">
+    <section class="container-xxl d-grid gap-3">
+      {% include "components/_header.html" %}
+
+      <section class="px-4 py-5 my-4 text-center border rounded-3 bg-body-tertiary">
+        <h1 class="display-6 fw-semibold mb-3">Project Template Dashboard</h1>
+        <p class="lead mb-3">
+          This starter template gives you a clean base for new Flask projects with authentication, role-aware admin pages, and project configuration.
+        </p>
+        <p class="text-body-secondary mb-0">
+          Use it to get started quickly, then replace this area with your real dashboard widgets and data.
+        </p>
+      </section>
+    </section>
+  </main>
+{% endblock %}

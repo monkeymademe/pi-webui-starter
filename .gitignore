@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+
+# Virtual environment
+.venv/
+venv/
+
+# Flask / instance / local DB
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# Environment files
+.env
+
+# Test/cache/tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# User uploads (keep folder, ignore contents)
+app/static/uploads/
+
+# Local setup notes (keep private)
+LOCAL_GITHUB_CHECKLIST.md

@@ -1,0 +1,118 @@
+<header class="d-flex align-items-center justify-content-between py-3 mb-4 border-bottom gap-3">
+  <div class="me-auto mb-2 mb-md-0">
+    <a href="{{ url_for('main.dashboard') }}" class="d-inline-flex link-body-emphasis text-decoration-none">
+      <span class="fs-4 fw-semibold">{{ project_config.title }}</span>
+    </a>
+  </div>
+
+  <div class="ms-auto d-flex align-items-center justify-content-end gap-2">
+    <div class="d-flex align-items-center justify-content-end gap-2" role="group" aria-label="Primary navigation">
+      <a
+        href="{{ url_for('main.dashboard') }}"
+        class="btn btn-sm {% if active_page == 'dashboard' %}btn-primary{% else %}btn-outline-secondary{% endif %}"
+        {% if active_page == 'dashboard' %}aria-current="page"{% endif %}
+      >
+        Dashboard
+      </a>
+      {% if current_user.is_admin %}
+        <a
+          href="{{ url_for('main.project_config') }}"
+          class="btn btn-sm {% if active_page == 'config' %}btn-primary{% else %}btn-outline-secondary{% endif %}"
+          {% if active_page == 'config' %}aria-current="page"{% endif %}
+        >
+          Config
+        </a>
+      {% endif %}
+    </div>
+
+    <div class="dropdown">
+      <button
+        class="btn btn-outline-secondary btn-sm dropdown-toggle d-flex align-items-center justify-content-center"
+        type="button"
+        id="themeDropdown"
+        data-bs-toggle="dropdown"
+        aria-expanded="false"
+        aria-label="Theme"
+      >
+        <i class="bi bi-circle-half theme-icon-active"></i>
+      </button>
+      <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="themeDropdown">
+        <li>
+          <button type="button" class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="light">
+            <i class="bi bi-sun-fill"></i>
+            <span>Light</span>
+            <i class="bi bi-check2 ms-auto d-none"></i>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="dark">
+            <i class="bi bi-moon-stars-fill"></i>
+            <span>Dark</span>
+            <i class="bi bi-check2 ms-auto d-none"></i>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="auto">
+            <i class="bi bi-circle-half"></i>
+            <span>Auto</span>
+            <i class="bi bi-check2 ms-auto d-none"></i>
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <a
+      href="{{ url_for('main.notifications') }}"
+      class="btn btn-outline-secondary btn-sm position-relative {% if active_page == 'notifications' %}active{% endif %}"
+      {% if active_page == 'notifications' %}aria-current="page"{% endif %}
+      aria-label="Notifications"
+    >
+      <i class="bi bi-bell"></i>
+      {% if unread_notification_count > 0 %}
+        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-danger">
+          {{ unread_notification_count if unread_notification_count < 100 else "99+" }}
+        </span>
+      {% endif %}
+    </a>
+
+    <div class="dropdown">
+      <button class="btn btn-outline-secondary btn-sm rounded-circle p-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+        {% set avatar_url = avatar_url_for(current_user) %}
+        {% if avatar_url %}
+          <img
+            src="{{ avatar_url }}"
+            alt="User avatar"
+            class="rounded-circle"
+            width="32"
+            height="32"
+            onerror="this.classList.add('d-none'); this.nextElementSibling.classList.remove('d-none');"
+          />
+          <span class="d-none d-inline-flex align-items-center justify-content-center" style="width:32px; height:32px;">
+            <i class="bi bi-person-circle fs-5"></i>
+          </span>
+        {% else %}
+          <span class="d-inline-flex align-items-center justify-content-center" style="width:32px; height:32px;">
+            <i class="bi bi-person-circle fs-5"></i>
+          </span>
+        {% endif %}
+      </button>
+      <ul class="dropdown-menu dropdown-menu-end">
+        <li><h6 class="dropdown-header">{{ current_user.username }}</h6></li>
+        <li><span class="dropdown-item-text small text-body-secondary">{{ current_user.email or "No email" }}</span></li>
+        <li><hr class="dropdown-divider" /></li>
+        <li>
+          <a class="dropdown-item d-flex align-items-center gap-2" href="{{ url_for('main.profile') }}">
+            <i class="bi bi-person"></i>
+            <span>Profile</span>
+          </a>
+        </li>
+        <li>
+          <a class="dropdown-item d-flex align-items-center gap-2" href="{{ url_for('auth.logout') }}">
+            <i class="bi bi-box-arrow-right"></i>
+            <span>Sign out</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</header>

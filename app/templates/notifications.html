@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Notifications - {{ project_config.title }}{% endblock %}
+
+{% block body %}
+  <main class="container-fluid py-4">
+    <section class="container-xxl d-grid gap-3">
+      {% include "components/_header.html" %}
+
+      <article class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h1 class="h5 mb-0">Notifications</h1>
+          <form id="mark-all-read-form" method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+            <input type="hidden" name="action" value="mark_all_read" />
+          </form>
+        </div>
+        <div class="card-body">
+          {% if notifications %}
+            <div class="list-group">
+              {% for item in notifications %}
+                <div class="list-group-item d-flex justify-content-between align-items-start gap-3">
+                  <div class="me-auto">
+                    <div class="d-flex align-items-center gap-2">
+                      <strong>{{ item.title }}</strong>
+                      {% if not item.is_read %}
+                        <span class="badge text-bg-primary">New</span>
+                      {% endif %}
+                    </div>
+                    <div class="small text-body-secondary">{{ item.created_at }}</div>
+                    <div>{{ item.message }}</div>
+                  </div>
+                  {% if not item.is_read %}
+                    <form method="post">
+                      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                      <input type="hidden" name="action" value="mark_read" />
+                      <input type="hidden" name="notification_id" value="{{ item.id }}" />
+                      <button class="btn btn-outline-secondary btn-sm" type="submit">Mark read</button>
+                    </form>
+                  {% endif %}
+                </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <p class="text-body-secondary mb-0">No notifications yet.</p>
+          {% endif %}
+        </div>
+        <div class="card-footer">
+          <button class="btn btn-primary" type="submit" form="mark-all-read-form">Mark all as read</button>
+        </div>
+      </article>
+    </section>
+  </main>
+{% endblock %}

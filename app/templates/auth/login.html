@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Sign In - {{ project_config.title }}{% endblock %}
+
+{% block body %}
+  <main class="container py-5">
+    <section class="card mx-auto" style="max-width: 30rem;">
+      <div class="card-body">
+        <h1 class="h4">Sign in</h1>
+        <p class="text-body-secondary">Access your project dashboard.</p>
+
+        <form id="login-form" method="post" class="vstack gap-3">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+          <div>
+            <label class="form-label" for="username">Username</label>
+            <input class="form-control" id="username" name="username" type="text" autocomplete="username" required />
+          </div>
+
+          <div>
+            <label class="form-label" for="password">Password</label>
+        <input
+          class="form-control"
+          id="password"
+          name="password"
+          type="password"
+          autocomplete="current-password"
+          required
+        />
+          </div>
+        </form>
+
+        <div class="d-flex gap-3 mt-3">
+          <a href="{{ url_for('main.landing') }}">Back to landing</a>
+          {% if project_config.allow_registration %}
+            <a href="{{ url_for('auth.register') }}">Create account</a>
+          {% else %}
+            <span class="text-body-secondary small">Registration disabled</span>
+          {% endif %}
+          {% if config.ENABLE_PASSWORD_RESET %}
+            <a href="{{ url_for('auth.forgot_password') }}">Forgot password?</a>
+          {% endif %}
+        </div>
+        {% if config.REQUIRE_EMAIL_VERIFICATION %}
+          <hr />
+          <form method="post" action="{{ url_for('auth.resend_verification') }}" class="d-flex gap-2 align-items-end">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+            <div class="flex-grow-1">
+              <label class="form-label small mb-1" for="verification-email">Resend verification</label>
+              <input class="form-control form-control-sm" id="verification-email" name="email" type="email" placeholder="you@example.com" />
+            </div>
+            <button class="btn btn-outline-secondary btn-sm" type="submit">Resend</button>
+          </form>
+        {% endif %}
+      </div>
+      <div class="card-footer">
+        <button class="btn btn-primary" type="submit" form="login-form">Sign in</button>
+      </div>
+    </section>
+  </main>
+{% endblock %}

@@ -1,0 +1,30 @@
+<article class="card h-100">
+  <div class="card-header">
+    <ul class="nav nav-pills card-header-pills">
+      <li class="nav-item">
+        <a class="nav-link active" href="#">Today</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">Week</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link disabled" aria-disabled="true">Month</a>
+      </li>
+    </ul>
+  </div>
+  <div class="card-body d-grid gap-3">
+    <h2 class="card-title h5 mb-0">{{ dashboard.recommendations.title }}</h2>
+    <h6 class="card-subtitle text-body-secondary mb-0">{{ dashboard.recommendations.intro }}</h6>
+    <p class="card-text mb-0">{{ dashboard.recommendations.featured_text }}</p>
+    <p class="card-text mb-0">{{ dashboard.recommendations.secondary_text }}</p>
+    <ul class="mb-0">
+      {% for tip in dashboard.recommendations.tips %}
+        <li>{{ tip }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="card-footer d-flex justify-content-between small text-body-secondary">
+    <span>{{ dashboard.recommendations.meta_left }}</span>
+    <span>{{ dashboard.recommendations.meta_right }}</span>
+  </div>
+</article>

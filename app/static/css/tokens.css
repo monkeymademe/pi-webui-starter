@@ -1,0 +1,109 @@
+:root {
+  --font-family-sans: "Inter", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", sans-serif;
+  --font-family-mono: "JetBrains Mono", "SFMono-Regular", "Menlo", monospace;
+
+  --font-size-micro: 0.6875rem;
+  --font-size-meta: 0.75rem;
+  --font-size-body: 0.875rem;
+  --font-size-card-title: 1.25rem;
+  --font-size-section-title: 1.75rem;
+  --font-size-kpi: 2.25rem;
+  --font-size-kpi-display: 3rem;
+
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.4;
+  --line-height-loose: 1.6;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 2rem;
+
+  --radius-shell: 1.25rem;
+  --radius-card: 0.875rem;
+  --radius-input: 0.75rem;
+  --radius-pill: 999rem;
+
+  --stroke-default: 0.0625rem;
+  --stroke-emphasis: 0.09375rem;
+
+  --green-50: #f2f8ec;
+  --green-100: #e5f0da;
+  --green-200: #cde1b7;
+  --green-300: #b0cd8d;
+  --green-400: #9ac06f;
+  --green-500: #8cc04b;
+  --green-600: #75a43c;
+  --green-700: #5e842f;
+  --green-800: #4b6728;
+  --green-900: #3d5422;
+  --green-950: #212d12;
+
+  /* Kept as "orange" for backward compatibility; now mapped to Raspberry Pi red family. */
+  --orange-50: #fff1f5;
+  --orange-100: #ffe3eb;
+  --orange-200: #ffc5d4;
+  --orange-300: #ff9db7;
+  --orange-400: #f36b91;
+  --orange-500: #c7053d;
+  --orange-600: #a90433;
+  --orange-700: #8a032a;
+  --orange-800: #6f0323;
+  --orange-900: #5a041f;
+  --orange-950: #33010f;
+
+  --mint-panel: #f0f1f0;
+  --mint-panel-text: #222624;
+  --success-energy: #8cc04b;
+  --warning-hint: #c7053d;
+  --chart-bar-base: #4a4f4a;
+  --chart-bar-active: #f4f4f4;
+  --glow-green-soft: rgb(88 95 90 / 12%);
+  --glow-orange-soft: rgb(199 5 61 / 18%);
+  --shadow-deep: rgb(0 0 0 / 48%);
+  --fog-overlay: rgb(21 22 21 / 35%);
+
+  --gradient-card-dark: linear-gradient(160deg, #1d1f1e 0%, #131514 100%);
+  --gradient-green-glow:
+    radial-gradient(circle at 62% 40%, rgb(120 126 122 / 18%) 0%, rgb(120 126 122 / 0%) 48%),
+    radial-gradient(circle at 35% 60%, rgb(199 5 61 / 14%) 0%, rgb(199 5 61 / 0%) 44%);
+  --gradient-orange-brand: linear-gradient(180deg, #d81953 0%, #a90433 100%);
+  --gradient-mint-flat: linear-gradient(180deg, #f6f7f6 0%, #eceeed 100%);
+
+  --surface-page: #eceeed;
+  --surface-shell: #1a1d1b;
+  --surface-card: #222624;
+  --surface-card-elevated: #2a2f2b;
+  --surface-mint-card: #efefef;
+  --text-primary: #f4f4f4;
+  --text-secondary: #c7c7c7;
+  --text-muted: #9a9a9a;
+  --stroke-subtle: #3a403a;
+  --shadow-card: 0 1rem 2.5rem -1.25rem var(--shadow-deep);
+  --focus-ring: rgb(199 5 61 / 40%);
+  --accent-strong: var(--orange-500);
+
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --surface-page: #f7f8f7;
+  --surface-shell: #ffffff;
+  --surface-card: #ffffff;
+  --surface-card-elevated: #ffffff;
+  --surface-mint-card: #f3f4f3;
+  --text-primary: #1f2421;
+  --text-secondary: #4e5550;
+  --text-muted: #757c77;
+  --stroke-subtle: #dfe4de;
+  --chart-bar-base: #ccd2cc;
+  --chart-bar-active: #c7053d;
+  --shadow-card: 0 1rem 2.5rem -1.5rem rgb(0 0 0 / 18%);
+  --focus-ring: rgb(140 192 75 / 35%);
+  --accent-strong: var(--orange-600);
+
+  color-scheme: light;
+}
